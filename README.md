@@ -8,7 +8,7 @@ QIR community.
 
 ## Test build the site locally
 
-You need Node 24 on your computer. To check if you have node and
+You need Node 26 on your computer. To check if you have node and
 what version run this command in your terminal:
 
 ```bash
@@ -50,7 +50,8 @@ command automatically and will refresh your browser.
 npm run build
 ```
 
-That will output the full site, with purged and minified CSS.
+That will output the full site with purged and minified CSS. Generated HTML is
+left unminified after removal of the unmaintained HTML minifier.
 The output will be stored in the `/public` folder. This is done automatically
 from main in GitHub Actions, and hosted by GitHub Pages.
 

@@ -38,6 +38,11 @@
     "markdown-it-anchor": "^10.0.0"
   },
   "author": "QIR Alliance",
+  "overrides": {
+    "engine.io-client@6.6.x": {
+      "ws": "^8.23.0"
+    }
+  },
   "devDependencies": {
     "gulp-html-replace": "^1.6.2",
     "gulp-purgecss": "^5.0.0",
