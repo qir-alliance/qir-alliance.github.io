@@ -6,12 +6,12 @@ on:
     branches:
       - main
   workflow_dispatch: {}
-      
+
 jobs:
-  build_deploy:
+  build:
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
     steps:
       - uses: actions/checkout@v4
         with:
@@ -23,11 +23,31 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      - name: Deploy
+      - name: Upload site
         if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: website
+          path: public/
+          include-hidden-files: true
+          if-no-files-found: error
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download site
+        uses: actions/download-artifact@v5
+        with:
+          name: website
+          path: public/
+      - name: Deploy
         uses: peaceiris/actions-gh-pages@v3.8.0
         with:
-          publish_dir: public 
+          publish_dir: public
           publish_branch: gh-pages
           github_token: ${{ secrets.GITHUB_TOKEN }}
           cname: www.qir-alliance.org
