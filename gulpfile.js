@@ -12,18 +12,16 @@ var reload      = browserSync.reload;
 var cfg = require( './gulpconfig.json' );
 var paths = cfg.paths;
 
-gulp.task('dist-assets', function (done) {
-    gulp.src('./src/js/**.*')
-        .pipe(gulp.dest('./dev/js'));
-    gulp.src('./src/img/**.*')
-        .pipe(gulp.dest('./dev/img'));
-      done();
+gulp.task('dist-assets', function () {
+    return gulp.src(['./src/js/**.*', './src/img/**.*'], {
+        base: './src',
+        encoding: false
+    }).pipe(gulp.dest('./dev'));
 });
 
-gulp.task('prod-copy', function (done) {
-    gulp.src('./dev/**/**.*')
-    .pipe(gulp.dest('./public/'));
-    done();
+gulp.task('prod-copy', function () {
+    return gulp.src('./dev/**/**.*', { encoding: false })
+        .pipe(gulp.dest('./public/'));
 });
 
 gulp.task('minify-css', () => {
