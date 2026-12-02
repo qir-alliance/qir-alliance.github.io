@@ -1,5 +1,4 @@
 var gulp = require('gulp');
-var plumber = require('gulp-plumber');
 var cleanCSS = require('gulp-clean-css');
 var sass = require('gulp-dart-sass');
 var clean = require('gulp-clean');
@@ -7,17 +6,16 @@ var browserSync = require('browser-sync').create();
 var rename = require('gulp-rename');
 const purgecss = require('gulp-purgecss');
 var htmlreplace = require('gulp-html-replace');
-var reload      = browserSync.reload;
-// Configuration file to keep your code DRY
-var cfg = require( './gulpconfig.json' );
-var paths = cfg.paths;
-
-gulp.task('dist-assets', function () {
-    return gulp.src(['./src/js/**.*', './src/img/**.*'], {
-        base: './src',
-        encoding: false
-    }).pipe(gulp.dest('./dev'));
-});
+gulp.task('dist-assets', gulp.parallel(
+    function copyImages() {
+        return gulp.src('./src/img/**.*', { encoding: false })
+            .pipe(gulp.dest('./dev/img'));
+    },
+    function copyBootstrapScripts() {
+        return gulp.src('./node_modules/bootstrap/dist/js/**.*', { encoding: false })
+            .pipe(gulp.dest('./dev/js'));
+    }
+));
 
 gulp.task('prod-copy', function () {
     return gulp.src('./dev/**/**.*', { encoding: false })
@@ -107,21 +105,3 @@ gulp.task('inject-min-css', function(done) {
     .pipe(gulp.dest('./public'));
          done();
 });
-
-////////////////// All Bootstrap SASS  Assets /////////////////////////
-gulp.task( 'copy-assets', function( done ) {
-	////////////////// All Bootstrap 4 Assets /////////////////////////
-	// Copy all JS files
-	var stream = gulp
-		.src( paths.node + '/bootstrap/dist/js/**/*.*' )
-		.pipe( gulp.dest( paths.dev + '/js' ) );
-
-	// Copy all Bootstrap SCSS files
-	gulp
-		.src( paths.node + '/bootstrap/scss/**/*.scss' )
-		.pipe( gulp.dest( paths.dev + '/scss/assets/bootstrap' ) );
-
-	////////////////// End Bootstrap 4 Assets /////////////////////////
-
-	done();
-} );

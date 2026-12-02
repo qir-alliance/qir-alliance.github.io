@@ -1,7 +1,8 @@
 name: Eleventy Build
 on:
   pull_request:
-    branches: [main]
+    branches:
+      - main
   push:
     branches:
       - main
@@ -24,16 +25,16 @@ jobs:
       - run: npm ci
       - run: npm run build
       - name: Upload site
-        if: github.event_name != 'pull_request'
         uses: actions/upload-artifact@v4
         with:
           name: website
           path: public/
           include-hidden-files: true
           if-no-files-found: error
+          retention-days: 1
 
   deploy:
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     permissions:
