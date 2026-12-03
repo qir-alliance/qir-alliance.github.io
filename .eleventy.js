@@ -1,6 +1,7 @@
 const { DateTime } = require("luxon");
 
 module.exports = function(eleventyConfig) {
+    eleventyConfig.addGlobalData("currentYear", () => new Date().getUTCFullYear());
 
     /* Markdown Plugins */
     let markdownIt = require("markdown-it");
