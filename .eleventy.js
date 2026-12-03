@@ -1,4 +1,5 @@
 const { DateTime } = require("luxon");
+const { parseDocument, DomUtils } = require("htmlparser2");
 
 module.exports = function(eleventyConfig) {
     eleventyConfig.addGlobalData("currentYear", () => new Date().getUTCFullYear());
@@ -72,6 +73,22 @@ module.exports = function(eleventyConfig) {
   });
 
   eleventyConfig.addFilter("rssDate", dateObj => DateTime.fromJSDate(dateObj, { zone: 'utc' }).toRFC2822());
+  eleventyConfig.addFilter("rssContent", (content, postUrl, siteUrl) => {
+    const base = new URL(postUrl, siteUrl);
+    const document = parseDocument(content);
+    for (const element of DomUtils.findAll(DomUtils.isTag, document.children)) {
+      for (const attr of ["href", "src"]) {
+        const value = element.attribs[attr];
+        if (!value) continue;
+        try {
+          element.attribs[attr] = new URL(value, base).href;
+        } catch {
+          // Leave malformed URLs unchanged.
+        }
+      }
+    }
+    return DomUtils.getOuterHTML(document.children);
+  });
 
   // https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-date-string
   eleventyConfig.addFilter('htmlDateString', (dateObj) => {
