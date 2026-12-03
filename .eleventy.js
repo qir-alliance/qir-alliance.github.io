@@ -74,10 +74,12 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addFilter("rssDate", dateObj => DateTime.fromJSDate(dateObj, { zone: 'utc' }).toRFC2822());
   eleventyConfig.addFilter("rssContent", (content, postUrl, siteUrl) => {
     const base = new URL(postUrl, siteUrl);
-    return content.replace(/\b(href|src)=(['"])([^'"]*)\2/gi, (match, attr, quote, value) => {
+    return content.replace(/(^|[\s<])(href|src)(\s*=\s*)(?:"([^"]*)"|'([^']*)')/gi, (match, prefix, attr, equals, doubleQuoted, singleQuoted) => {
+      const quote = doubleQuoted === undefined ? "'" : '"';
+      const value = doubleQuoted ?? singleQuoted;
       if (!value) return match;
       try {
-        return `${attr}=${quote}${new URL(value, base).href}${quote}`;
+        return `${prefix}${attr}${equals}${quote}${new URL(value, base).href}${quote}`;
       } catch {
         return match;
       }
