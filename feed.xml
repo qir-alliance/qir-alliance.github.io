@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>QIR News</title>
+    <link>https://www.qir-alliance.org/news/</link>
+    <description>Updates and news from across the QIR Community.</description>
+    <atom:link href="https://www.qir-alliance.org/feed.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>Adaptive Profile Support in Quantinuum Helios (and System Model H2!)</title>
+      <link>https://www.qir-alliance.org/posts/Adaptive_Profile_Helios_H2/</link>
+      <guid>https://www.qir-alliance.org/posts/Adaptive_Profile_Helios_H2/</guid>
+      <pubDate>Wed, 25 Mar 2026 00:00:00 +0000</pubDate>
+      <description>QIR adoption by Quantinuum across multiple generation of ion trap based quantum computers</description>
+    </item>
+    
+    <item>
+      <title>NVIDIA Joins the QIR Alliance as the Effort Enters Year Two</title>
+      <link>https://www.qir-alliance.org/posts/year_one_in_review/</link>
+      <guid>https://www.qir-alliance.org/posts/year_one_in_review/</guid>
+      <pubDate>Mon, 14 Nov 2022 00:00:00 +0000</pubDate>
+      <description>NVIDIA joins the QIR Alliance steering committee and recap of year one</description>
+    </item>
+    
+    <item>
+      <title>QIR Workshop at IEEE Quantum Week 2022</title>
+      <link>https://www.qir-alliance.org/posts/QCE22_workshop/</link>
+      <guid>https://www.qir-alliance.org/posts/QCE22_workshop/</guid>
+      <pubDate>Fri, 16 Sep 2022 00:00:00 +0000</pubDate>
+      <description>Workshop to discuss progress and challenges around intermediate representations and quantum compilation</description>
+    </item>
+    
+  </channel>
+</rss>
