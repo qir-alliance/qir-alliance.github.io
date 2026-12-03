@@ -7,11 +7,9 @@ layout: layouts/default.njk
 
 ## Inquiries and Community Forums
 
-For any inquiries about the QIR Alliance, our work and upcoming opportunities, please contact [qiralliance@mail.com](mailto:qiralliance@mail.com).
-If you are curious about our work, we encourage you to join our Open Source community on Discord. The QIR community meets on the [Unitary Fund](https://unitary.fund/) Discord server; to add the server, please follow this [invite](https://discord.com/invite/JqVGmpkP96) before clicking on the links below. The following forums and events may be of interest for you:
+If you are curious about our work, join the QIR discussion on the [Unitary Fund](https://unitary.fund/) Discord server. Follow this [invite](https://discord.com/invite/JqVGmpkP96) to join the server, then visit the channel below:
 
 - [QIR channel](https://discord.com/channels/764231928676089909/920935966586306631) on the Unitary Fund Discord
-- [QIR Alliance community call](https://calendar.google.com/calendar/event?eid=NnJua2o0M2hqOGQyODZrdHAxYW82djg2Z2RfMjAyMjAyMDNUMTczMDAwWiBjX21ncWRxNmhqMmlzaTRkNmg0NjdrZnF2ZzYwQGc) every other week on Thursdays
 
 ## Contributing
 
@@ -25,7 +23,7 @@ Whether you are curious about our work or already deeply engaged, the following
 
 We refer to the guidelines in the respective repository for contributions to existing repositories. Please also take a look at [community forums](#inquiries-and-community-forums) to learn more about QIR related projects and discussions.
 
-We welcome **new repositories** under the QIR Alliance from both members and non-members of the organization. If you feel your repository would fit in well under this org, please reach out to [qiralliance@mail.com](mailto:qiralliance@mail.com). The steering committee will will approve and initiate the creation of new repositories, and facilitate the <!-- markdown-link-check-disable -->[migration](https://docs.github.com/en/repositories/creating-and-managing-repositories/transferring-a-repository#transferring-a-repository-owned-by-your-user-account)<!-- markdown-link-check-enable --> of existing ones.
+We welcome **new repositories** under the QIR Alliance from both members and non-members of the organization. The steering committee will approve and initiate the creation of new repositories, and facilitate the <!-- markdown-link-check-disable -->[migration](https://docs.github.com/en/repositories/creating-and-managing-repositories/transferring-a-repository#transferring-a-repository-owned-by-your-user-account)<!-- markdown-link-check-enable --> of existing ones.
 
 We largely leave it up to the repository maintainers to define the rules and guidelines for their repositories, including legal matters such as a [Contributor License Agreement (CLA)](https://en.wikipedia.org/wiki/Contributor_License_Agreement). The only requirements for code repositories under the QIR Alliance are the following:
 
