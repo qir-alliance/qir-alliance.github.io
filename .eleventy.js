@@ -72,6 +72,17 @@ module.exports = function(eleventyConfig) {
   });
 
   eleventyConfig.addFilter("rssDate", dateObj => DateTime.fromJSDate(dateObj, { zone: 'utc' }).toRFC2822());
+  eleventyConfig.addFilter("rssContent", (content, postUrl, siteUrl) => {
+    const base = new URL(postUrl, siteUrl);
+    return content.replace(/\b(href|src)=(['"])([^'"]*)\2/gi, (match, attr, quote, value) => {
+      if (!value) return match;
+      try {
+        return `${attr}=${quote}${new URL(value, base).href}${quote}`;
+      } catch {
+        return match;
+      }
+    });
+  });
 
   // https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-date-string
   eleventyConfig.addFilter('htmlDateString', (dateObj) => {
