@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>QIR News</title>
     <link>https://www.qir-alliance.org/news/</link>
@@ -12,6 +12,82 @@
       <guid>https://www.qir-alliance.org/posts/Adaptive_Profile_Helios_H2/</guid>
       <pubDate>Wed, 25 Mar 2026 00:00:00 +0000</pubDate>
       <description>QIR adoption by Quantinuum across multiple generation of ion trap based quantum computers</description>
+      <content:encoded>&lt;p&gt;As quantum computing moves from experimental labs into scalable cloud ecosystems, the need for a standardized interface between software and hardware has become critical. Historically, quantum programming languages were often siloed, requiring custom compilers for every new hardware architecture.&lt;/p&gt;
+&lt;p&gt;The &lt;a href=&quot;https://github.com/qir-alliance/qir-spec&quot;&gt;Quantum Intermediate Representation (QIR)&lt;/a&gt; addresses this fragmentation by providing a bridge that allows diverse programming tools to communicate seamlessly with various quantum processors.&lt;/p&gt;
+&lt;p&gt;QIR is a hardware-agnostic, &lt;a href=&quot;https://llvm.org/&quot;&gt;LLVM&lt;/a&gt;-based intermediate representation designed to unify quantum and classical code under a common compilation framework.&lt;/p&gt;
+&lt;p&gt;Proposed and maintained by the &lt;a href=&quot;https://www.qir-alliance.org/&quot;&gt;QIR Alliance&lt;/a&gt; (including Quantinuum), QIR extends LLVM IR with quantum constructs, such as opaque types and specialized quantum instruction functions, allowing a wide variety of quantum front-end languages to target diverse quantum hardware back-ends, all whilst leveraging LLVM&amp;apos;s mature optimizations and infrastructure. QIR programs adhere to different profiles, where each QIR profile is a dialect of QIR and is a feature specification for hardware providers.&lt;/p&gt;
+&lt;p&gt;The &lt;a href=&quot;https://github.com/qir-alliance/qir-spec/blob/1.0/specification/profiles/Adaptive_Profile.md&quot;&gt;QIR adaptive profile&lt;/a&gt; acts as a bridge between today&amp;apos;s hardware and the sophisticated systems of the future. For example, QIR adds many of the capabilities required to move from physical qubits to logically-encoded qubits. It adds many of the instructions developers want to use to encode the logical operations, moving our community closer to a standard-based interoperable quantum-classical IR of the fault-tolerant future.&lt;/p&gt;
+&lt;p&gt;Quantinuum has steadily integrated deeper QIR support with every new generation of its ion-trap quantum computers. Our System Model H1 supported the base QIR profile. With System Model H2, we introduced initial support for adaptive QIR features. Most recently, with the introduction of Helios, we now have the most complete support of QIR specification including all adaptive profile capabilities.&lt;/p&gt;
+&lt;p&gt;We summarize our QIR support below:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;&lt;strong&gt;Capabilities&lt;/strong&gt;&lt;/th&gt;
+&lt;th&gt;&lt;strong&gt;System Model H2 (QIR)&lt;/strong&gt;&lt;/th&gt;
+&lt;th&gt;&lt;strong&gt;Quantinuum Helios (QIR)&lt;/strong&gt;&lt;/th&gt;
+&lt;th&gt;&lt;strong&gt;Adaptive Profile Specification&lt;/strong&gt;&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Quantum Transformations&lt;/td&gt;
+&lt;td&gt;&amp;#x2714;&lt;/td&gt;
+&lt;td&gt;&amp;#x2714;&lt;/td&gt;
+&lt;td&gt;Core&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Measurements&lt;/td&gt;
+&lt;td&gt;&amp;#x2714;&lt;/td&gt;
+&lt;td&gt;&amp;#x2714;&lt;/td&gt;
+&lt;td&gt;Core&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Forward Branching&lt;/td&gt;
+&lt;td&gt;&amp;#x2714;&lt;/td&gt;
+&lt;td&gt;&amp;#x2714;&lt;/td&gt;
+&lt;td&gt;Core&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Program Output&lt;/td&gt;
+&lt;td&gt;&amp;#x2714;&lt;/td&gt;
+&lt;td&gt;&amp;#x2714;&lt;/td&gt;
+&lt;td&gt;Core&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Classical Computations&lt;/td&gt;
+&lt;td&gt;Integer-only&lt;/td&gt;
+&lt;td&gt;&amp;#x2714;&lt;/td&gt;
+&lt;td&gt;Optional&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;IR defined functions and function calls&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&amp;#x2714;&lt;/td&gt;
+&lt;td&gt;Optional&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Backwards Branching&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&amp;#x2714;&lt;/td&gt;
+&lt;td&gt;Optional&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Multiple Target Branching&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&amp;#x2714;&lt;/td&gt;
+&lt;td&gt;Optional&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Multiple Return Points&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&amp;#x2714;&lt;/td&gt;
+&lt;td&gt;Optional&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;You can read more about these capabilities, with examples and detailed descriptions, on our &lt;a href=&quot;https://docs.quantinuum.com/nexus/trainings/notebooks/basics/qir/index.html&quot;&gt;documentation site&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;QIR is making steady progress with &lt;a href=&quot;https://github.com/qir-alliance/qir-spec/tree/1.0/specification&quot;&gt;stable 1.0 version&lt;/a&gt; release including base and adaptive profile specifications. Quantinuum is leading the way in practical adoption of the latest QIR capabilities and working with other Alliance members to define the future of the standard. Much more to come!&lt;/p&gt;
+</content:encoded>
     </item>
     
     <item>
@@ -20,6 +96,23 @@
       <guid>https://www.qir-alliance.org/posts/year_one_in_review/</guid>
       <pubDate>Mon, 14 Nov 2022 00:00:00 +0000</pubDate>
       <description>NVIDIA joins the QIR Alliance steering committee and recap of year one</description>
+      <content:encoded>&lt;p&gt;After its &lt;a href=&quot;https://www.linuxfoundation.org/press/press-release/new-quantum-intermediate-representation-alliance-serves-as-common-interface-for-quantum-computing-development&quot;&gt;formation&lt;/a&gt; a year ago under the Linux Foundation&amp;#x2019;s Joint Development Foundation for the development of Open Standards, the QIR Alliance is welcoming NVIDIA as the newest addition to the steering committee. NVIDIA is joining Microsoft, Oak Ridge National Laboratory, Quantinuum, Quantum Circuits Inc., and Rigetti Computing (in alphabetical order) in their effort to develop specifications to facilitate integration of quantum programming frameworks with current and future heterogenous quantum processors.&lt;/p&gt;
+&lt;p&gt;Following last year&amp;#x2019;s initial demonstrations at Q2B (recording available &lt;a href=&quot;https://www.qir-alliance.org/resources/&quot;&gt;here&lt;/a&gt;), the QIR Alliance is continuing and expanding its investment into enabling multi-processor systems capable of leveraging both classical and quantum resources.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;&amp;#x201C;Quantum computing has the potential to help solve some of the world&amp;#x2019;s most important problems. Realizing its promise is going to require optimizing the interface between quantum and classical computing to make quantum computing accessible to domain scientists and enable developers to make use of the best tools from both the quantum and classical worlds. NVIDIA is joining the steering committee for the QIR Alliance because it shares the goal of facilitating interoperability throughout the quantum ecosystem and providing a unified platform to leverage today&amp;#x2019;s limited quantum processing capabilities as well as more powerful systems of the future.&amp;#x201D;&lt;/em&gt; said Alex McCaskey, Senior Quantum Computing Software Architect at NVIDIA.&lt;/p&gt;
+&lt;p&gt;To that effect, NVIDIA recently introduced &lt;a href=&quot;https://developer.nvidia.com/blog/introducing-qoda-the-platform-for-hybrid-quantum-classical-computing/&quot;&gt;QODA&lt;/a&gt; to enable programming of quantum processing units (QPUs), GPUs, and CPUs in one system. The programming framework leverages QIR to connect to various quantum backends, like a range of other efforts that were presented in the bi-weekly &lt;a href=&quot;https://www.qir-alliance.org/resources/&quot;&gt;community calls&lt;/a&gt; organized by the QIR Alliance and hosted on the &lt;a href=&quot;https://discord.com/invite/JqVGmpkP96&quot;&gt;Unitary Fund Discord&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;&amp;#x201C;QIR makes Rigetti QCS more powerful and accessible to our partners and customers, allowing them to easily use the programming language and the tools they prefer. We look forward to supporting more advanced programs and runtimes for QIR as the specification and the community grow.&amp;#x201D;&lt;/em&gt; said Kalan Snyder, Director of Software Engineering, Rigetti.&lt;/p&gt;
+&lt;p&gt;To accelerate integration efforts across front- and backend providers, the QIR Alliance has recently concluded its first major workstream to define a formal specification for a &lt;a href=&quot;https://github.com/qir-alliance/qir-spec/blob/1.0/specification/profiles/Base_Profile.md&quot;&gt;Base Profile&lt;/a&gt; that captures the common denominator supported across all platforms. The workstream consisted of 16 people from 11 different companies and organizations (IBM, Lawrence Berkeley National Laboratory, Microsoft, NVIDIA, Oxford Quantum Circuits, Pasqal, QFrance, Quantinuum, Quantum Circuits Inc., Quantum Machines, Rigetti Computing).&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;&amp;#x201C;QIR is becoming a lingua franca for quantum computing just like LLVM is for the classical. Building on LLVM basis, QIR reduces the amount of effort quantum hardware and software providers spend on ensuring interoperability while allowing end users to program in a language of their choice. Quantinuum intends to support native QIR quantum job execution on the H-series hardware soon after the Base Profile is released including state of the art quantum optimization passes provided by TKET. We are excited about the future of QIR-enabled quantum ecosystem.&amp;#x201D;&lt;/em&gt; said Alexander Chernoguzov, Chief Engineer, Quantinuum.&lt;/p&gt;
+&lt;p&gt;A subsequent workstream to define a more advanced profile that includes support to express adaptive programs is scheduled to launch later this year. To facilitate service integration of hardware backends as well as simulation tools for research and development, an ongoing workstream proceeding in parallel takes first steps towards formalizing the interaction and data exchange between a runtime environment and various accelerators.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;&amp;#x201C;For Quantum Circuits Inc., QIR provides a flexible and comprehensive solution for the representation of hybrid quantum-classical applications that can be executed on our quantum simulators and hardware backends. The ability of QIR to capture all aspects of hybrid computation, including classical computation embedded within a quantum program, allows us to expose our unique hardware capabilities to users via multiple quantum programming language environments.&amp;#x201D;&lt;/em&gt; said Andrei Petrenko, Head of Product, QCI.&lt;/p&gt;
+&lt;p&gt;More information about ongoing workstreams can be found on the &lt;a href=&quot;https://github.com/qir-alliance&quot;&gt;GitHub org page&lt;/a&gt;. In addition to facilitating discussions between industry leaders in the form of workstreams and community forums, the QIR Alliance also promotes a dialogue with the research community. Research to accelerate the development of sustainable and scalable quantum computing architectures is a vital part of the effort.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;&amp;#x201C;ORNL is developing new tools to support quantum computing research, including compilation workflows for a diversity of quantum hardware systems. Open development of QIR provides a clear focal point to advance these goals and encourage the best research.&amp;#x201D;&lt;/em&gt; said Travis Humble, Deputy Director of Energy&amp;#x2019;s Oak Ridge National Laboratory.&lt;/p&gt;
+&lt;p&gt;A similar sentiment is also shared by Wim van Dam, who recently gave the keynote on &amp;#x201C;Azure Quantum and the Road to Scalable Quantum Computing&amp;#x201D; at the &lt;a href=&quot;https://qce.quantum.ieee.org/2022&quot;&gt;IEEE Quantum Week 2022&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;&amp;#x201C;We support openness, and this extends to the QIR Alliance and Microsoft&amp;#x2019;s role as a steering committee member. Azure Quantum leverages QIR to unlock new hybrid quantum computing capabilities &amp;#x2013; specifically, integrated hybrid quantum computing &amp;#x2013; and deliver our recently announced quantum resource estimator. Both technical innovations accrue to Azure Quantum&amp;#x2019;s aim to enable researchers to scale their quantum solutions.&amp;#x201D;&lt;/em&gt; said Wim van Dam, Microsoft.&lt;/p&gt;
+&lt;p&gt;Also part of the Quantum Week was the second edition of the &lt;a href=&quot;https://www.qir-alliance.org/posts/QCE22_workshop/&quot;&gt;workshop&lt;/a&gt; on Progress and Challenges in Quantum Intermediate Representations. The workshop spawned fruitful discussions across three sessions covering cross platform programming approaches, code transformations and analysis, and interfacing with physical architectures.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;&amp;#x201C;We are excited about the progress we have achieved and are proud of how the effort has grown over the past year. We hope that our work provides a foundation and venue for exchange and collaboration across the industry, research, and the open-source community. We are grateful to be working with a diverse set of thought leaders, innovators, and contributors, and are looking forward to continuing our work as we enter year two of this effort. &amp;#x201C;&lt;/em&gt; said Bettina Heim, Chair of the QIR Alliance.&lt;/p&gt;
+&lt;p&gt;For more information about the QIR Alliance, its organization, and how to contribute, visit &lt;a href=&quot;https://www.qir-alliance.org/&quot;&gt;qir-alliance.org&lt;/a&gt;.&lt;/p&gt;
+</content:encoded>
     </item>
     
     <item>
@@ -28,6 +121,48 @@
       <guid>https://www.qir-alliance.org/posts/QCE22_workshop/</guid>
       <pubDate>Fri, 16 Sep 2022 00:00:00 +0000</pubDate>
       <description>Workshop to discuss progress and challenges around intermediate representations and quantum compilation</description>
+      <content:encoded>&lt;p&gt;The workshop is hosted at &lt;a href=&quot;https://qce.quantum.ieee.org/2022&quot;&gt;IEEE Quantum Week 2022&lt;/a&gt; at the International Conference on Quantum Computing and Engineering (QCE).&lt;/p&gt;
+&lt;p&gt;The virtual workshop will be held online on Thursday, Sept. 22 10:00-16:45 Mountain Time (MDT) &amp;#x2014; UTC-6.&lt;br&gt;
+If you would like the participate, please &lt;a href=&quot;https://web.cvent.com/event/41315fca-fab0-4847-8bcd-ca0e07d2c849/summary&quot;&gt;register for the conference&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;The goal of this workshop is to provide a platform for discussing current state-of-the-art approaches to quantum intermediate representation development, expression, deployment, and utility. This workshop will highlight recent approaches, future directions, and novel designs through a series of invited presentations on specific challenge topics from leaders in the field of quantum compilation and software. It is our hope that this workshop will spur collaboration and introduce the community to novel languages, compilers, and frameworks enabling a cohesive and unified software toolchain for quantum-classical computation.&lt;/p&gt;
+&lt;p&gt;The full abstract of the workshop can also be found on &lt;a href=&quot;https://qce.quantum.ieee.org/2022/workshops-program/#alexandermccaskey&quot;&gt;IEEE Quantum Week&amp;#x2019;s website&lt;/a&gt;.&lt;/p&gt;
+&lt;h2 id=&quot;program&quot; tabindex=&quot;-1&quot;&gt;Program&lt;/h2&gt;
+&lt;h3 id=&quot;introduction-and-welcome&quot; tabindex=&quot;-1&quot;&gt;Introduction and Welcome&lt;/h3&gt;
+&lt;p&gt;&lt;em&gt;10:00am - 10:30am Mountain Time&lt;/em&gt; &lt;br&gt;&lt;br&gt;
+Presentation (Bettina Heim): &lt;em&gt;&amp;quot;A Holistic View of the Quantum-Classical Software Stack&amp;quot;&lt;/em&gt;&lt;/p&gt;
+&lt;h3 id=&quot;session-1%3A-cross-platform-programming-approaches&quot; tabindex=&quot;-1&quot;&gt;Session 1: Cross Platform Programming Approaches&lt;/h3&gt;
+&lt;p&gt;&lt;em&gt;10:30am - 12:00pm Mountain Time&lt;/em&gt; &lt;br&gt;&lt;br&gt;
+The focus of this session is on programming model approaches and frameworks that enable one to program quantum architectures in a cross-platform manner, and their integration with classically heterogeneous system architectures.&lt;/p&gt;
+&lt;p&gt;Presentation 1 (Blake Johnson): &lt;a href=&quot;https://www.qir-alliance.org/posts/QCE22_workshop/#openqasm-3-a-multi-level-interchange-format-for-quantum-circuits&quot;&gt;&amp;quot;&lt;em&gt;OpenQASM 3: a multi-level interchange format for quantum circuits&lt;/em&gt;&amp;quot;&lt;/a&gt;&lt;br&gt;
+Presentation 2 (Andrea Mari): &lt;a href=&quot;https://www.qir-alliance.org/posts/QCE22_workshop/#mitiq-a-cross-platform-error-mitigation-toolkit&quot;&gt;&lt;em&gt;&amp;quot;Mitiq: A cross-platform error mitigation toolkit&amp;quot;&lt;/em&gt;&lt;/a&gt;&lt;br&gt;
+Panel Discussion: Michal Stechly, Steve Reinhardt, Ang Li &lt;br&gt;&lt;/p&gt;
+&lt;h3 id=&quot;session-2%3A-code-transformations-and-analysis&quot; tabindex=&quot;-1&quot;&gt;Session 2: Code Transformations and Analysis&lt;/h3&gt;
+&lt;p&gt;&lt;em&gt;1:00pm - 2:30pm Mountain Time&lt;/em&gt; &lt;br&gt;&lt;br&gt;
+The focus of this session is on lowering high-level abstractions to a common intermediate representation, integration across different toolchains, as well as transformations and analysis passes associated with subsequent compilation stages.&lt;/p&gt;
+&lt;p&gt;Presentation 1 (Pete Campora): &lt;em&gt;&amp;quot;The Quantinuum QIR Profile: Design and Considerations&amp;quot;&lt;/em&gt;&lt;br&gt;
+Presentation 2 (Troels Ronnow): &lt;a href=&quot;https://www.qir-alliance.org/posts/QCE22_workshop/#qir-adaptor-tool-targeting-qir-to-meet-backend-requirements&quot;&gt;&lt;em&gt;&amp;quot;QIR Adaptor Tool: Targeting QIR to meet backend requirements&amp;quot;&lt;/em&gt;&lt;/a&gt;&lt;br&gt;
+Panel Discussion: Tom Lubinski, John Dumbell, Thien Nguyen &lt;br&gt;&lt;/p&gt;
+&lt;h3 id=&quot;session-3%3A-interfacing-with-physical-architectures&quot; tabindex=&quot;-1&quot;&gt;Session 3: Interfacing with Physical Architectures&lt;/h3&gt;
+&lt;p&gt;&lt;em&gt;3:00pm - 4:30pm Mountain Time&lt;/em&gt; &lt;br&gt;&lt;br&gt;
+The focus of this session is on targeting a common intermediate representation depending on backend properties, and interfacing the intermediate representation with control electronics systems driving quantum dynamics on the physical architecture.&lt;/p&gt;
+&lt;p&gt;Presentation 1 (Thomas Alexander): &lt;a href=&quot;https://www.qir-alliance.org/posts/QCE22_workshop/#compiling-dynamic-circuit-programs-to-quantum-hardware-at-scale&quot;&gt;&lt;em&gt;&amp;quot;Compiling dynamic circuit programs to quantum hardware at scale&amp;quot;&lt;/em&gt;&lt;/a&gt;&lt;br&gt;
+Presentation 2 (Kalan Snyder): &lt;em&gt;&amp;quot;QIR Platform Support: Behind the Scenes&amp;quot;&lt;/em&gt;&lt;br&gt;
+Panel Discussion: Wim Lavrijsen, Alan Geller &lt;br&gt;&lt;/p&gt;
+&lt;h3 id=&quot;open-discussion-and-networking&quot; tabindex=&quot;-1&quot;&gt;Open Discussion and Networking&lt;/h3&gt;
+&lt;p&gt;&lt;em&gt;4:30pm Mountain Time&lt;/em&gt; &lt;br&gt;&lt;br&gt;
+Open discussion and brainstorming to identify collaboration opportunities&lt;/p&gt;
+&lt;h2 id=&quot;abstracts&quot; tabindex=&quot;-1&quot;&gt;Abstracts&lt;/h2&gt;
+&lt;h3 id=&quot;openqasm-3%3A-a-multi-level-interchange-format-for-quantum-circuits&quot; tabindex=&quot;-1&quot;&gt;OpenQASM 3: a multi-level interchange format for quantum circuits&lt;/h3&gt;
+&lt;p&gt;OpenQASM 2 has become a de facto interchange format for quantum circuits. However, it is not sufficiently powerful to describe the full range of circuits that are executable on next-generation quantum systems. I will give an overview of the main features of OpenQASM 3 and how it seeks to address this problem.&lt;/p&gt;
+&lt;h3 id=&quot;mitiq%3A-a-cross-platform-error-mitigation-toolkit&quot; tabindex=&quot;-1&quot;&gt;Mitiq: A cross-platform error mitigation toolkit&lt;/h3&gt;
+&lt;p&gt;In order to reduce errors on near-term quantum computers, several &amp;quot;error mitigation&amp;quot; techniques have been recently proposed that are able to significantly improve the estimation of quantum expectation values via simple circuit transformations and classical post-processing.&lt;br&gt;
+Mitiq is a Python package for implementing error mitigation techniques on different quantum platforms (it can currently interface with Cirq, Qiskit, PyQuil, Braket and PennyLane). Its workflow is intentionally abstracted from the underlying physical hardware, such that it can be easily applied to any quantum backend. Mitiq applies error mitigation at the &amp;quot;circuit level&amp;quot;, in the sense that it takes as input a quantum circuit and produces a sequence of quantum circuits to be executed and post-processed. In this sense, it can be considered as an error mitigation compiler that acts at the top of the circuit execution pipeline. The current progress on quantum intermediate representations opens the interesting perspective of pushing the error mitigation layer down to a lower level of abstraction in the quantum software stack, with promising advantages with respect to efficiency and interoperability.&lt;/p&gt;
+&lt;h3 id=&quot;qir-adaptor-tool%3A-targeting-qir-to-meet-backend-requirements&quot; tabindex=&quot;-1&quot;&gt;QIR Adaptor Tool: Targeting QIR to meet backend requirements&lt;/h3&gt;
+&lt;p&gt;In this talk, I present the QIR Adaptor Tool (QAT) which is used to manipulate and validate QIR in order to target it to a given backend (hardware or simulator). Using a target configuration, the tool allows us to target generic QIR to meet a backend specific profile.&lt;/p&gt;
+&lt;h3 id=&quot;compiling-dynamic-circuit-programs-to-quantum-hardware-at-scale&quot; tabindex=&quot;-1&quot;&gt;Compiling dynamic circuit programs to quantum hardware at scale&lt;/h3&gt;
+&lt;p&gt;At IBM, we have a focus on building quantum compiler and control-system solutions that will enable our roadmap to thousands of qubits, necessitating developments in system-level intermediate representations, code-generators, and runtimes that are capable of reasoning about and orchestrating networked systems of heterogeneous hardware in real-time. There is a growing body of literature on transforming and optimizing quantum programs to target abstract representations of a QPU like those in SDKs such as Qiskit. A comparatively smaller body of work describing the challenges in compiling quantum programs to the classical electronics that send and receive signals to/from the QPU exists.&lt;/p&gt;
+&lt;p&gt;In this talk, we will discuss how the multi-level intermediate representation (MLIR) has enabled us to build a compiler for our hardware control systems while being extensible for future developments in qubit and control-system technologies. We will introduce the high-level architecture of our control systems and critically how we capture this within our software. We will then discuss further compilation challenges that we envision as the number of qubits within a system continue to grow.&lt;/p&gt;
+</content:encoded>
     </item>
     
   </channel>
