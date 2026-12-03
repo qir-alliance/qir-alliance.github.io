@@ -39,7 +39,7 @@ The QIR Alliance will reach out to the maintainers if a repository no longer sat
 
 ## Research + Whitepapers
 
-- Advancing hybrid quantum–classical computation with real-time execution, published [here](<https://www.frontiersin.org/articles/10.3389/fphy.2022.940293/full>) ([arxiv version](https://arxiv.org/abs/2206.12950))
+- Advancing hybrid quantum–classical computation with real-time execution, published [here](https://doi.org/10.3389/fphy.2022.940293) ([arxiv version](https://arxiv.org/abs/2206.12950))
 
 ## Talks + Videos
 
