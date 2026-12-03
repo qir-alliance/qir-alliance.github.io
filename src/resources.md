@@ -7,7 +7,7 @@ layout: layouts/default.njk
 
 ## Inquiries and Community Forums
 
-If you are curious about our work, we encourage you to join our Open Source community on Discord. The QIR community meets on the [Unitary Fund](https://unitary.fund/) Discord server; to add the server, please follow this [invite](https://discord.com/invite/JqVGmpkP96) before visiting the channel below:
+If you are curious about our work, join the QIR discussion on the [Unitary Fund](https://unitary.fund/) Discord server. Follow this [invite](https://discord.com/invite/JqVGmpkP96) to join the server, then visit the channel below:
 
 - [QIR channel](https://discord.com/channels/764231928676089909/920935966586306631) on the Unitary Fund Discord
 
