@@ -10,8 +10,7 @@ ideas for how you can get involved.
 ## Adding news stories
 
 If you have some news or cool QIR related content that you want to share with
-the community, please reach out to
-[qiralliance@mail.com](mailto:qiralliance@mail.com). News stories are simply
+the community, please open a pull request. News stories are simply
 markdown files in the posts directory (`src\posts`). The template requires a
 yaml header with the following fields:
 
