@@ -1,5 +1,6 @@
 {
   "title": "QIR Alliance",
+  "siteUrl": "https://www.qir-alliance.org",
   "author": "QIR Alliance",
   "tagline": "the core of quantum development",
   "description": "A community effort to develop a forward-looking, fully interoperable specification for quantum programs.",
