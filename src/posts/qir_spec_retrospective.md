@@ -23,7 +23,7 @@ In October 2025, the Alliance published [QIR 1.0](https://github.com/qir-allianc
 
 In March 2026, [QIR 2.1](https://github.com/qir-alliance/qir-spec/releases/tag/2.1) added optional Adaptive Profile capabilities for dynamic allocation of qubits and results, and for arrays of those resources. These additions give programs more ways to manage resources during execution.
 
-For an example of QIR adoption, see the earlier post on [Adaptive Profile support in Quantinuum Helios and System Model H2](/posts/Adaptive_Profile_Helios_H2/).
+For an example of QIR adoption, see the earlier post on [Adaptive Profile support in Quantinuum Helios and System Model H2](https://www.qir-alliance.org/posts/Adaptive_Profile_Helios_H2/).
 
 ## Changes since QIR 2.1
 
@@ -41,4 +41,4 @@ There are also new proposals open for community discussion:
 
 We welcome use cases, questions, and feedback on these proposals. You can follow the discussions and contribute through the [qir-spec repository](https://github.com/qir-alliance/qir-spec).
 
-You can also subscribe to the [QIR News RSS feed](/feed.xml) to follow future updates from the community.
+You can also subscribe to the [QIR News RSS feed](https://www.qir-alliance.org/feed.xml) to follow future updates from the community.
