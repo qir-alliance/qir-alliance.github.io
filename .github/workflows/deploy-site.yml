@@ -9,6 +9,21 @@ on:
   workflow_dispatch: {}
 
 jobs:
+  audit:
+    name: npm audit
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+      - run: npm audit --audit-level=high
+
   build:
     runs-on: ubuntu-latest
     permissions:
