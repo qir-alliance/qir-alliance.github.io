@@ -40,3 +40,5 @@ There are also new proposals open for community discussion:
 - The [Modules and Externs proposal](https://github.com/qir-alliance/qir-spec/issues/69) explores how QIR programs can reference reusable QIR library modules and functions provided by a platform or runtime. Quantum error correction is one motivating use case.
 
 We welcome use cases, questions, and feedback on these proposals. You can follow the discussions and contribute through the [qir-spec repository](https://github.com/qir-alliance/qir-spec).
+
+You can also subscribe to the [QIR News RSS feed](/feed.xml) to follow future updates from the community.
