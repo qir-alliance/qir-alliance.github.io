@@ -22,18 +22,18 @@
     "clean-prod": "gulp clean-public"
   },
   "dependencies": {
-    "@11ty/eleventy": "^3.1.7",
+    "@11ty/eleventy": "^3.1.8",
     "bootstrap": "5.3.9",
     "browser-sync": "^3.0.4",
     "gulp": "^5.0.1",
     "gulp-clean": "^0.4.0",
     "gulp-clean-css": "^4.2.0",
     "gulp-dart-sass": "^1.1.0",
-    "gulp-rename": "^2.0.0",
+    "gulp-rename": "^2.1.0",
     "htmlparser2": "^7.2.0",
     "luxon": "^3.7.2",
     "markdown-it": "^15.0.3",
-    "markdown-it-anchor": "^10.0.0"
+    "markdown-it-anchor": "^10.1.0"
   },
   "author": "QIR Alliance",
   "overrides": {
@@ -46,7 +46,7 @@
     "gulp-purgecss": "^5.0.0",
     "npm-run-all": "^4.1.5",
     "onchange": "^7.0.2",
-    "sass": "^1.93.0"
+    "sass": "^1.108.2"
   },
   "repository": {
     "type": "git",
