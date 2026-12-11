@@ -15,6 +15,8 @@ The [Base Profile](https://github.com/qir-alliance/qir-spec/blob/1.0/specificati
 
 The [Adaptive Profile](https://github.com/qir-alliance/qir-spec/blob/1.0/specification/profiles/Adaptive_Profile.md) followed in 2024. It builds on that foundation to support programs that use measurement results during execution. The profile also defines optional capabilities for more advanced programs, including classical computation and loops. Backends can choose which of these optional capabilities to support.
 
+In August 2025, the Alliance formalized two [output schemas](https://github.com/qir-alliance/qir-spec/tree/1.0/specification/output_schemas), Ordered and Labeled, to define how backends report program results.
+
 In October 2025, the Alliance published [QIR 1.0](https://github.com/qir-alliance/qir-spec/releases/tag/1.0), bringing together the Base and Adaptive Profiles and two output schemas in a stable specification for LLVM versions up to 16.
 
 ## QIR 2.0 and 2.1
