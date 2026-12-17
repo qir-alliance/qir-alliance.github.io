@@ -1,6 +1,6 @@
 ---
 title: "QIR Specification: A Look Back and What's Next"
-date: 2026-12-04
+date: 2026-12-17
 summary: A look back at the QIR specification milestones, recent releases, and work underway.
 tags:
   - workstreams
