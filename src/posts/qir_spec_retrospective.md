@@ -23,7 +23,7 @@ In October 2025, the Alliance published [QIR 1.0](https://github.com/qir-allianc
 
 [QIR 2.0](https://github.com/qir-alliance/qir-spec/releases/tag/2.0) was also released in October 2025. It switched to LLVM's opaque pointers. LLVM 16 uses them by default, and LLVM 17 removed support for typed pointers. See [LLVM's version history](https://llvm.org/docs/OpaquePointers.html#version-support) for details.
 
-In March 2026, [QIR 2.1](https://github.com/qir-alliance/qir-spec/releases/tag/2.1) added optional Adaptive Profile capabilities for dynamic allocation of qubits and results, and for arrays of those resources. These additions give programs more ways to manage resources during execution.
+In March 2026, [QIR 2.1](https://github.com/qir-alliance/qir-spec/releases/tag/2.1) added optional Adaptive Profile [capabilities](https://github.com/qir-alliance/qir-spec/blob/2.1/specification/profiles/Adaptive_Profile.md#bullet-10-dynamic-allocation) for [dynamic allocation of qubits and results, and for arrays of those resources](https://github.com/qir-alliance/qir-spec/blob/2.1/specification/Memory_Management.md). These additions give programs more ways to manage resources during execution.
 
 For an example of QIR adoption, see the earlier post on [Adaptive Profile support in Quantinuum Helios and System Model H2](https://www.qir-alliance.org/posts/Adaptive_Profile_Helios_H2/).
 
