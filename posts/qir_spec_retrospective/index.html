@@ -1,0 +1,206 @@
+<!doctype html>
+<html class="h-100" lang="en">
+
+  <head>
+      <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="A community effort to develop a forward-looking, fully interoperable specification for quantum programs.">
+  <link rel="icon" type="image/png" sizes="96x96" href="/img/favicon.png">
+  <meta name="author" content="QIR Alliance">
+  <meta name="generator" content="11straps">
+  <link rel="alternate" type="application/rss+xml" title="QIR News" href="/feed.xml">
+  <meta name="HandheldFriendly" content="true"/>
+  <title>QIR Specification: A Look Back and What&#39;s Next</title>
+  <link rel="stylesheet" href="/css/theme.min.css">
+
+  </head>
+
+  <body>
+
+    <nav class="navbar navbar-expand-lg navbar-light pt-0">
+  <div class="container">
+    <a class="navbar-brand mb-0 py-4 px-3 pt-5 text-center text-white bg-black" href="/"><img src="/img/teal_highres.png" alt=QIR Alliance width="60" height="60"></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        <li class="nav-item me-1">
+          <a class="nav-link" aria-current="page" href="/">Home</a>
+        </li>
+
+
+        
+
+        <li class="nav-item me-1">
+          <a class="nav-link" href="/alliance">Alliance</a>
+        </li>
+
+        <li class="nav-item me-1">
+          <a class="nav-link" href="/projects">Projects</a>
+        </li>
+
+        <li class="nav-item me-1">
+          <a class="nav-link" href="/news">News</a>
+        </li>
+
+        <li class="nav-item me-1">
+          <a class="nav-link" href="/resources">Resources</a>
+        </li>
+
+        <li class="nav-item me-1">
+          <a class="nav-link" target="_blank" rel="noopener" href="https://qir-alliance.github.io/qir-book/">Docs</a>
+        </li>
+
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+    <main class="container py-vh-5">
+      <div class="row d-flex justify-content-between">
+        <div class="col-12 col-md-7">
+          <article>
+      <header class="border-bottom pb-4 mb-4">
+        <h1 class="display-1">QIR Specification: A Look Back and What&#39;s Next</h1>
+        
+          
+          
+          <aside class="fw-bold">
+            3
+            min read.
+          </aside>
+          <p>Published
+            <time datetime="2026-12-04">04 Dec 2026</time>
+          </p><a href="/tags/workstreams/" class="btn btn-outline-dark btn-sm me-2">workstreams</a><a href="/tags/recap/" class="btn btn-outline-dark btn-sm me-2">recap</a>
+
+        
+      </header>
+      <p class="lead">
+        A look back at the QIR specification milestones, recent releases, and work underway.
+      </p>
+      <p>The <a href="https://github.com/qir-alliance/qir-spec">Quantum Intermediate Representation (QIR)</a> has continued to evolve since the QIR Alliance first defined the Base Profile. In this post, we look back at the major specification milestones, the releases that followed, and some of the work currently underway.</p>
+<h2 id="from-profiles-to-qir-1.0" tabindex="-1">From profiles to QIR 1.0</h2>
+<p>The <a href="https://github.com/qir-alliance/qir-spec/blob/1.0/specification/profiles/Base_Profile.md">Base Profile</a>, added to the specification in 2022, defined a common starting point for representing quantum programs in LLVM IR. It provides a way for quantum programming tools and hardware backends to communicate using a shared representation.</p>
+<p>The <a href="https://github.com/qir-alliance/qir-spec/blob/1.0/specification/profiles/Adaptive_Profile.md">Adaptive Profile</a> followed in 2024. It builds on that foundation to support programs that use measurement results during execution. The profile also defines optional capabilities for more advanced programs, including classical computation and loops. Backends can choose which of these optional capabilities to support.</p>
+<p>In August 2025, the Alliance formalized two <a href="https://github.com/qir-alliance/qir-spec/tree/1.0/specification/output_schemas">output schemas</a>, Ordered and Labeled, to define how backends report program results.</p>
+<p>In October 2025, the Alliance published <a href="https://github.com/qir-alliance/qir-spec/releases/tag/1.0">QIR 1.0</a>, bringing together the Base and Adaptive Profiles and two output schemas in a stable specification for LLVM versions up to 16.</p>
+<h2 id="qir-2.0-and-2.1" tabindex="-1">QIR 2.0 and 2.1</h2>
+<p><a href="https://github.com/qir-alliance/qir-spec/releases/tag/2.0">QIR 2.0</a> was also released in October 2025. It switched to LLVM's opaque pointers. LLVM 16 uses them by default, and LLVM 17 removed support for typed pointers. See <a href="https://llvm.org/docs/OpaquePointers.html#version-support">LLVM's version history</a> for details.</p>
+<p>In March 2026, <a href="https://github.com/qir-alliance/qir-spec/releases/tag/2.1">QIR 2.1</a> added optional Adaptive Profile capabilities for dynamic allocation of qubits and results, and for arrays of those resources. These additions give programs more ways to manage resources during execution.</p>
+<p>For an example of QIR adoption, see the earlier post on <a href="https://www.qir-alliance.org/posts/Adaptive_Profile_Helios_H2/">Adaptive Profile support in Quantinuum Helios and System Model H2</a>.</p>
+<h2 id="changes-since-qir-2.1" tabindex="-1">Changes since QIR 2.1</h2>
+<p>Work has continued on the specification's main branch since the 2.1 release:</p>
+<ul>
+<li>The Adaptive Profile's <a href="https://github.com/qir-alliance/qir-spec/pull/62">floating-point computation support was expanded</a> to include additional conversion and remainder instructions.</li>
+<li>A <a href="https://github.com/qir-alliance/qir-spec/pull/68">writable results extension</a> was added as an optional capability. It allows a program to write a classical Boolean value to a result, for example when a measurement is conditionally skipped or a result needs to be corrected.</li>
+</ul>
+<h2 id="work-in-progress" tabindex="-1">Work in progress</h2>
+<p>There are also new proposals open for community discussion:</p>
+<ul>
+<li>The <a href="https://github.com/qir-alliance/qir-spec/pull/67">Pulse Profile draft</a> explores how to represent pulse-level control in QIR, including ports, frames, and waveforms. The draft is still being developed and has open design questions.</li>
+<li>The <a href="https://github.com/qir-alliance/qir-spec/issues/69">Modules and Externs proposal</a> explores how QIR programs can reference reusable QIR library modules and functions provided by a platform or runtime. Quantum error correction is one motivating use case.</li>
+</ul>
+<p>We welcome use cases, questions, and feedback on these proposals. You can follow the discussions and contribute through the <a href="https://github.com/qir-alliance/qir-spec">qir-spec repository</a>.</p>
+<p>You can also subscribe to the <a href="https://www.qir-alliance.org/feed.xml">QIR News RSS feed</a> to follow future updates from the community.</p>
+
+    </article>
+
+        </div>
+
+        <div class="col-12 col-md-4">
+          <div class="bg-light p-4 rounded">
+  <h3>Send us updates!</h3>
+  <p> Got some news or QIR related post you want to share? Make a pull request on <a href="https://github.com/qir-alliance/qir-alliance.github.io" class="link-fancy">the repo</a> for this site.</p>
+</div>
+
+<div class="p-4 mt-5 border-top">
+  <h3>Tag List</h3>
+  <p>
+    
+  
+  <a href="/tags/workstreams" class="btn btn-outline-dark btn-sm me-2">workstreams
+    <span class="ms-1 badge bg-dark">
+    3
+    </span>
+  </a>
+
+  
+  <a href="/tags/recap" class="btn btn-outline-dark btn-sm me-2">recap
+    <span class="ms-1 badge bg-dark">
+    3
+    </span>
+  </a>
+
+  
+  <a href="/tags/workshop" class="btn btn-outline-dark btn-sm me-2">workshop
+    <span class="ms-1 badge bg-dark">
+    1
+    </span>
+  </a>
+
+  
+  <a href="/tags/event" class="btn btn-outline-dark btn-sm me-2">event
+    <span class="ms-1 badge bg-dark">
+    1
+    </span>
+  </a>
+
+  
+  <a href="/tags/qce22" class="btn btn-outline-dark btn-sm me-2">QCE22
+    <span class="ms-1 badge bg-dark">
+    1
+    </span>
+  </a>
+
+  
+  <a href="/tags/get-involved" class="btn btn-outline-dark btn-sm me-2">get-involved
+    <span class="ms-1 badge bg-dark">
+    1
+    </span>
+  </a>
+
+  
+  <a href="/tags/steering-committee" class="btn btn-outline-dark btn-sm me-2">steering-committee
+    <span class="ms-1 badge bg-dark">
+    1
+    </span>
+  </a>
+
+  
+  <a href="/tags/organization" class="btn btn-outline-dark btn-sm me-2">organization
+    <span class="ms-1 badge bg-dark">
+    1
+    </span>
+  </a>
+
+
+  </p>
+</div>
+
+        </div>
+
+      </div>
+    </main>
+
+    <footer class="container">
+      <div class="row border-top py-5">
+  <div class="col-12">
+    <p class="">
+    ©️ QIR Alliance, 2022–<span id="copyright-year">2026</span>. <br>
+    <a href="https://github.com/qir-alliance" class="link-fancy">github</a> |  
+    <a href="http://discord.unitary.fund" class="link-fancy">discord</a>
+      </p>
+      <img src="/img/footer.png" width="100%" >
+  </div>
+</div>
+
+<script src="/js/bootstrap.bundle.min.js"></script>
+<script>document.getElementById('copyright-year').textContent = new Date().getFullYear();</script>
+
+    </footer>
+
+  </body>
+
+</html>

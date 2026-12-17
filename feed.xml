@@ -7,6 +7,39 @@
     <atom:link href="https://www.qir-alliance.org/feed.xml" rel="self" type="application/rss+xml" />
     
     <item>
+      <title>QIR Specification: A Look Back and What&#39;s Next</title>
+      <link>https://www.qir-alliance.org/posts/qir_spec_retrospective/</link>
+      <guid>https://www.qir-alliance.org/posts/qir_spec_retrospective/</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <description>A look back at the QIR specification milestones, recent releases, and work underway.</description>
+      <content:encoded>&lt;p&gt;The &lt;a href=&quot;https://github.com/qir-alliance/qir-spec&quot;&gt;Quantum Intermediate Representation (QIR)&lt;/a&gt; has continued to evolve since the QIR Alliance first defined the Base Profile. In this post, we look back at the major specification milestones, the releases that followed, and some of the work currently underway.&lt;/p&gt;
+&lt;h2 id=&quot;from-profiles-to-qir-1.0&quot; tabindex=&quot;-1&quot;&gt;From profiles to QIR 1.0&lt;/h2&gt;
+&lt;p&gt;The &lt;a href=&quot;https://github.com/qir-alliance/qir-spec/blob/1.0/specification/profiles/Base_Profile.md&quot;&gt;Base Profile&lt;/a&gt;, added to the specification in 2022, defined a common starting point for representing quantum programs in LLVM IR. It provides a way for quantum programming tools and hardware backends to communicate using a shared representation.&lt;/p&gt;
+&lt;p&gt;The &lt;a href=&quot;https://github.com/qir-alliance/qir-spec/blob/1.0/specification/profiles/Adaptive_Profile.md&quot;&gt;Adaptive Profile&lt;/a&gt; followed in 2024. It builds on that foundation to support programs that use measurement results during execution. The profile also defines optional capabilities for more advanced programs, including classical computation and loops. Backends can choose which of these optional capabilities to support.&lt;/p&gt;
+&lt;p&gt;In August 2025, the Alliance formalized two &lt;a href=&quot;https://github.com/qir-alliance/qir-spec/tree/1.0/specification/output_schemas&quot;&gt;output schemas&lt;/a&gt;, Ordered and Labeled, to define how backends report program results.&lt;/p&gt;
+&lt;p&gt;In October 2025, the Alliance published &lt;a href=&quot;https://github.com/qir-alliance/qir-spec/releases/tag/1.0&quot;&gt;QIR 1.0&lt;/a&gt;, bringing together the Base and Adaptive Profiles and two output schemas in a stable specification for LLVM versions up to 16.&lt;/p&gt;
+&lt;h2 id=&quot;qir-2.0-and-2.1&quot; tabindex=&quot;-1&quot;&gt;QIR 2.0 and 2.1&lt;/h2&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/qir-alliance/qir-spec/releases/tag/2.0&quot;&gt;QIR 2.0&lt;/a&gt; was also released in October 2025. It switched to LLVM&amp;apos;s opaque pointers. LLVM 16 uses them by default, and LLVM 17 removed support for typed pointers. See &lt;a href=&quot;https://llvm.org/docs/OpaquePointers.html#version-support&quot;&gt;LLVM&amp;apos;s version history&lt;/a&gt; for details.&lt;/p&gt;
+&lt;p&gt;In March 2026, &lt;a href=&quot;https://github.com/qir-alliance/qir-spec/releases/tag/2.1&quot;&gt;QIR 2.1&lt;/a&gt; added optional Adaptive Profile capabilities for dynamic allocation of qubits and results, and for arrays of those resources. These additions give programs more ways to manage resources during execution.&lt;/p&gt;
+&lt;p&gt;For an example of QIR adoption, see the earlier post on &lt;a href=&quot;https://www.qir-alliance.org/posts/Adaptive_Profile_Helios_H2/&quot;&gt;Adaptive Profile support in Quantinuum Helios and System Model H2&lt;/a&gt;.&lt;/p&gt;
+&lt;h2 id=&quot;changes-since-qir-2.1&quot; tabindex=&quot;-1&quot;&gt;Changes since QIR 2.1&lt;/h2&gt;
+&lt;p&gt;Work has continued on the specification&amp;apos;s main branch since the 2.1 release:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;The Adaptive Profile&amp;apos;s &lt;a href=&quot;https://github.com/qir-alliance/qir-spec/pull/62&quot;&gt;floating-point computation support was expanded&lt;/a&gt; to include additional conversion and remainder instructions.&lt;/li&gt;
+&lt;li&gt;A &lt;a href=&quot;https://github.com/qir-alliance/qir-spec/pull/68&quot;&gt;writable results extension&lt;/a&gt; was added as an optional capability. It allows a program to write a classical Boolean value to a result, for example when a measurement is conditionally skipped or a result needs to be corrected.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;work-in-progress&quot; tabindex=&quot;-1&quot;&gt;Work in progress&lt;/h2&gt;
+&lt;p&gt;There are also new proposals open for community discussion:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;The &lt;a href=&quot;https://github.com/qir-alliance/qir-spec/pull/67&quot;&gt;Pulse Profile draft&lt;/a&gt; explores how to represent pulse-level control in QIR, including ports, frames, and waveforms. The draft is still being developed and has open design questions.&lt;/li&gt;
+&lt;li&gt;The &lt;a href=&quot;https://github.com/qir-alliance/qir-spec/issues/69&quot;&gt;Modules and Externs proposal&lt;/a&gt; explores how QIR programs can reference reusable QIR library modules and functions provided by a platform or runtime. Quantum error correction is one motivating use case.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;We welcome use cases, questions, and feedback on these proposals. You can follow the discussions and contribute through the &lt;a href=&quot;https://github.com/qir-alliance/qir-spec&quot;&gt;qir-spec repository&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;You can also subscribe to the &lt;a href=&quot;https://www.qir-alliance.org/feed.xml&quot;&gt;QIR News RSS feed&lt;/a&gt; to follow future updates from the community.&lt;/p&gt;
+</content:encoded>
+    </item>
+    
+    <item>
       <title>Adaptive Profile Support in Quantinuum Helios (and System Model H2!)</title>
       <link>https://www.qir-alliance.org/posts/Adaptive_Profile_Helios_H2/</link>
       <guid>https://www.qir-alliance.org/posts/Adaptive_Profile_Helios_H2/</guid>
