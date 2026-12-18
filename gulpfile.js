@@ -1,7 +1,8 @@
 var gulp = require('gulp');
+const { rm } = require('node:fs/promises');
+const path = require('node:path');
 var cleanCSS = require('gulp-clean-css');
 var sass = require('gulp-dart-sass');
-var clean = require('gulp-clean');
 var browserSync = require('browser-sync').create();
 var rename = require('gulp-rename');
 const purgecss = require('gulp-purgecss');
@@ -43,43 +44,9 @@ gulp.task('purgecss', () => {
         .pipe(gulp.dest('public/css'))
 })
 
-gulp.task('clean-public', function() {
-  return gulp.src('public', {
-      read: false,
-      allowEmpty: true
-    })
-    .on('error', function(err) {
-      console.log(err.toString());
-
-      this.emit('end');
-    })
-    .pipe(clean());
-});
-
-gulp.task('clean-dev', function() {
-  return gulp.src('dev', {
-      read: false,
-      allowEmpty: true
-    })
-    .on('error', function(err) {
-      console.log(err.toString());
-
-      this.emit('end');
-    })
-    .pipe(clean());
-});
-
-gulp.task('clean', function() {
-  return gulp.src('dev/scss', {
-      read: false
-    })
-    .on('error', function(err) {
-      console.log(err.toString());
-
-      this.emit('end');
-    })
-    .pipe(clean());
-});
+gulp.task('clean-public', () => rm(path.join(__dirname, 'public'), { recursive: true, force: true }));
+gulp.task('clean-dev', () => rm(path.join(__dirname, 'dev'), { recursive: true, force: true }));
+gulp.task('clean', () => rm(path.join(__dirname, 'dev', 'scss'), { recursive: true, force: true }));
 
 gulp.task('browser-sync', function(done) {
     browserSync.init({
